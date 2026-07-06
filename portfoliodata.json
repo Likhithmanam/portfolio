@@ -1,0 +1,75 @@
+{
+  "name": "LIKHITH M",
+  "profile_pic": "profile.jpeg",
+  "headline": "Business Analyst | Applied ML",
+  "about_me": "Business Analytics professional with a strong foundation in data analysis, business intelligence, and predictive analytics. Experienced in leveraging Python, SQL, Tableau, Excel, and cloud technologies to analyze large datasets, automate workflows, and develop interactive dashboards that drive business decisions. Adept at identifying trends, measuring performance through KPIs, and translating complex analytical findings into practical recommendations for stakeholders. Committed to delivering data-driven solutions that enhance operational efficiency and create measurable business value.",
+  "contact": {
+    "email": "likhithmanam@gmail.com",
+    "phone": "940-268-4542",
+    "github": "https://github.com/yourusername",
+    "linkedin": "https://linkedin.com/in/yourusername"
+  },
+  "education": [
+    {
+      "degree": "Master of Science, Business Analytics",
+      "school": "University of North Texas, Denton, TX",
+      "duration": "Expected May 2026"
+    },
+    {
+      "degree": "Bachelor of Engineering, Electronics and Communication Engineering",
+      "school": "Sathyabama University, Chennai, India",
+      "duration": "Graduated 2024"
+    }
+  ],
+  "skills": {
+    "Programming & DBs": ["Python", "SQL", "R", "PostgreSQL", "MySQL", "Snowflake", "MongoDB", "DynamoDB"],
+    "Analytics & Viz": ["EDA", "Statistical Analysis", "Predictive Modeling", "Regression", "Classification", "Forecasting", "Tableau", "Power BI (basic)", "Excel"],
+    "Cloud & Tools": ["AWS (S3, Lambda, RDS)", "Azure", "GCP", "Git", "JIRA", "Linux", "CloudWatch", "Splunk"]
+  },
+  "experience": [
+    {
+      "role": "Data Analytics Intern",
+      "company": "BSNL, Hyderabad, India",
+      "duration": "Internship Period",
+      "color": "#3182ce",
+      "bullets": [
+        "Analyzed telecom network performance data using Python and SQL to identify trends, anomalies, and service quality issues across 40+ network nodes.",
+        "Automated data validation and reporting workflows reduce manual effort by over 5 hours per week.",
+        "Performed exploratory data analysis (EDA) on network logs to identify recurring performance bottlenecks and support operational improvements.",
+        "Cleaned, transformed, and standardized network datasets to improve reporting accuracy across multiple systems.",
+        "Collaborated with engineering teams to deliver data-driven insights to troubleshoot and optimize processes."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Predicting Treatment-Seeking Behavior in Behavioral Health",
+      "category": "ML",
+      "tech": "Python, XGBoost, Tableau, SHAP",
+      "description": "Analyzed 225,000+ healthcare records to identify factors that influence treatment-seeking behavior, developing XGBoost models with an ROC-AUC of 0.923.",
+      "overview": "<strong>About the Project:</strong> Capstone project analyzing massive health infrastructure files to understand behavior models.<br><br><strong>Implementation:</strong> Developed XGBoost-based predictive models with an ROC-AUC of 0.923. Created Tableau dashboards to visualize behavioral trends and support stakeholder decision-making. Applied SHAP explainability to translate model outputs into actionable business insights. Performed feature engineering, data cleaning, and statistical analysis to improve predictive performance.",
+      "github_link": "https://github.com/yourusername",
+      "website_link": ""
+    },
+    {
+      "title": "Predicting Psychological Risk Factors of Longevity",
+      "category": "ML",
+      "tech": "Python, Statistical Modeling",
+      "description": "Modeled stress, social behavior, and mood-related survey data to identify psychological factors linked to longevity outcomes.",
+      "overview": "<strong>About the Project:</strong> An ecosystem modeling assignment map parsing survey factors linked to demographic longevity results.<br><br><strong>Implementation:</strong> Modeled stress, social behavior, and mood-related survey data to identify psychological factors linked to longevity outcomes. Worked with a 4-person team to turn model output into early-intervention recommendations for a healthcare decision-making audience.",
+      "github_link": "https://github.com/yourusername",
+      "website_link": ""
+    },
+    {
+      "title": "Health Monitoring System for Mountain Climbers",
+      "category": "Data Engineering",
+      "tech": "IoT Sensors, Predictive Logic, Python",
+      "description": "Designed an IoT-based health monitoring system that analyzed real-time sensor data to detect emergencies.",
+      "overview": "<strong>About the Project:</strong> An integrated safety prototype reading critical tracking logs.<br><br><strong>Implementation:</strong> Designed an IoT-based health monitoring system that analyzed real-time sensor data to detect emergencies. Built predictive alert logic to notify rescue teams during critical events. Improved reliability by accounting for sensor noise and missing data during data processing.",
+      "github_link": "https://github.com/yourusername",
+      "website_link": ""
+    }
+  ],
+  "certifications": [],
+  "publications": []
+}
