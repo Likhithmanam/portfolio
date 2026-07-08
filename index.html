@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIKHITH M | Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <!-- Three.js for the Custom LLM Embedding Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="at-top in-hero is-idle"> 
+
+    <!-- LLM 3D Background Container -->
+    <div id="llm-3d-bg"></div>
+
+    <div class="race-track" id="raceTrack">
+        <div class="race-car" id="raceCar">🏎️</div>
+    </div>
+
+    <div class="custom-cursor" id="customCursor"></div>
+
+    <div id="darkModeToast" class="toast-popup">
+        👋 Welcome! Would you like to view the site in <b>Dark Mode</b>? 
+        <br><button onclick="document.getElementById('themeToggle').click(); this.parentElement.classList.remove('show');" class="toast-btn">Switch to Dark Mode</button>
+    </div>
+
+    <div class="modal-overlay" id="celebrationModal">
+        <div class="celeb-modal-content">
+            <h2>🎉 Thank You! 🎉</h2>
+            <p>You reached the bottom of my website! I think you are impressed with my portfolio. Thanks for visiting!</p>
+            <div class="progress-container"><div class="progress-bar" id="modalProgressBar"></div></div>
+            <button class="celeb-close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <nav id="navbar">
+        <div class="nav-left"><a href="#" class="logo">LM</a></div>
+        <div class="nav-right-group">
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#game">AI Bot</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Dark Mode"><i class="fa-solid fa-moon"></i></button>
+        </div>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1>LIKHITH M</h1>
+                <div class="typewriter-text"><span id="typewriter"></span><span class="cursor">&nbsp;</span></div>
+                <p class="hero-desc">Business Analyst | Applied ML</p>
+                <div class="hero-ctas">
+                    <a href="#projects" class="btn-primary">View Projects</a>
+                    <a href="#contact" class="btn-secondary">Contact Me</a>
+                </div>
+                <div class="hero-socials">
+                    <a href="https://linkedin.com/in/yourusername" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://github.com/yourusername" target="_blank"><i class="fa-brands fa-github"></i></a>
+                    <a href="mailto:likhithmanam@gmail.com"><i class="fa-regular fa-envelope"></i></a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="image-wrapper"><img src="profile.jpeg" class="profile-img-large" onerror="this.style.display='none'"></div>
+            </div>
+        </div>
+        <div class="marquee-container">
+            <div class="marquee-content">
+                <span>Python • SQL • Tableau • Predictive Modeling • EDA • AWS • Power BI • Snowflake • PostgreSQL • Data Analytics • </span>
+                <span>Python • SQL • Tableau • Predictive Modeling • EDA • AWS • Power BI • Snowflake • PostgreSQL • Data Analytics • </span>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="container book-page">
+        <span class="section-title">About Me</span>
+        <div class="title-underline"></div>
+        <div class="card"><p style="margin:0; font-size: 1.15rem;">Business Analytics professional with a strong foundation in data analysis, business intelligence, and predictive analytics. Experienced in leveraging Python, SQL, Tableau, Excel, and cloud technologies to analyze large datasets, automate workflows, and develop interactive dashboards that drive business decisions. Adept at identifying trends, measuring performance through KPIs, and translating complex analytical findings into practical recommendations for stakeholders. Committed to delivering data-driven solutions that enhance operational efficiency and create measurable business value.</p></div>
+    </section>
+
+    <section id="experience" class="container book-page">
+        <span class="section-title">Professional Experience</span>
+        <div class="title-underline"></div>
+        <div class="card left" style="border-left: 5px solid #3182ce;"><h3 style="color: #3182ce;">Data Analytics Intern</h3><h4>BSNL | Hyderabad, India</h4><div class="duration">Internship Period</div><ul><li>Analyzed telecom network performance data using Python and SQL to identify trends, anomalies, and service quality issues across 40+ network nodes.</li><li>Automated data validation and reporting workflows reduce manual effort by over 5 hours per week.</li><li>Performed exploratory data analysis (EDA) on network logs to identify recurring performance bottlenecks and support operational improvements.</li><li>Cleaned, transformed, and standardized network datasets to improve reporting accuracy across multiple systems.</li><li>Collaborated with engineering teams to deliver data-driven insights to troubleshoot and optimize processes.</li></ul></div>
+    </section>
+
+    <section id="education" class="container book-page">
+        <span class="section-title">Education</span>
+        <div class="title-underline"></div>
+        <div class="card right"><h3 style="color: var(--accent);">Master of Science, Business Analytics</h3><h4>University of North Texas | Denton, TX</h4><div class="duration">Expected May 2026</div></div>
+        <div class="card right"><h3 style="color: var(--accent);">Bachelor of Engineering, Electronics and Communication Engineering</h3><h4>Sathyabama University | Chennai, India</h4><div class="duration">Graduated 2024</div></div>
+    </section>
+
+    <section id="skills" class="container book-page">
+        <span class="section-title">Technical Expertise</span>
+        <div class="title-underline"></div>
+        <p style="text-align: center; color: var(--text-muted); margin-bottom: 20px;"><i>* Click a skill to pop it! *</i></p>
+        <div class='skills-grid'><div class='card bottom'><h2>Programming & DBs</h2><div class='tag-container'><span class='tag skill-tag'>Python</span><span class='tag skill-tag'>SQL</span><span class='tag skill-tag'>R</span><span class='tag skill-tag'>PostgreSQL</span><span class='tag skill-tag'>MySQL</span><span class='tag skill-tag'>Snowflake</span><span class='tag skill-tag'>MongoDB</span><span class='tag skill-tag'>DynamoDB</span></div></div><div class='card bottom'><h2>Analytics & Viz</h2><div class='tag-container'><span class='tag skill-tag'>EDA</span><span class='tag skill-tag'>Statistical Analysis</span><span class='tag skill-tag'>Predictive Modeling</span><span class='tag skill-tag'>Regression</span><span class='tag skill-tag'>Classification</span><span class='tag skill-tag'>Forecasting</span><span class='tag skill-tag'>Tableau</span><span class='tag skill-tag'>Power BI</span><span class='tag skill-tag'>Excel</span></div></div><div class='card bottom'><h2>Cloud & Tools</h2><div class='tag-container'><span class='tag skill-tag'>AWS (S3, Lambda, RDS)</span><span class='tag skill-tag'>Azure</span><span class='tag skill-tag'>GCP</span><span class='tag skill-tag'>Git</span><span class='tag skill-tag'>JIRA</span><span class='tag skill-tag'>Linux</span><span class='tag skill-tag'>CloudWatch</span><span class='tag skill-tag'>Splunk</span></div></div></div>
+    </section>
+
+    <section id="projects" class="container book-page">
+        <span class="section-title">Featured Research & Projects</span>
+        <div class="title-underline"></div>
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterProjects('all')">All</button>
+            <button class="filter-btn" onclick="filterProjects('ML')">ML</button>
+            <button class="filter-btn" onclick="filterProjects('Data Engineering')">Data Eng</button>
+            <button class="filter-btn" onclick="filterProjects('Data Viz')">Data Viz</button>
+        </div>
+        <div class="skills-grid" id="project-grid"><div class="card new-project-card modal-trigger" style="cursor: pointer;" data-category="ML" data-title="Predicting Treatment-Seeking Behavior in Behavioral Health" data-tech="Python, XGBoost, Tableau, SHAP" data-overview="<strong>About the Project:</strong> Capstone project analyzing massive health infrastructure files to understand behavior models.<br><br><strong>Implementation:</strong> Developed XGBoost-based predictive models with an ROC-AUC of 0.923. Created Tableau dashboards to visualize behavioral trends and support stakeholder decision-making. Applied SHAP explainability to translate model outputs into actionable business insights. Performed feature engineering, data cleaning, and statistical analysis to improve predictive performance." data-github="https://github.com/yourusername" data-website=""><div class="card-top-bar"><div class="icon-box"><i class="fa-solid fa-robot"></i></div><div class="link-icons"><a href="https://github.com/yourusername" target="_blank" onclick="event.stopPropagation();" title="View Source"><i class="fa-brands fa-github"></i></a></div></div><div class="card-content"><span class="category-badge-text">ML</span><h3>Predicting Treatment-Seeking Behavior in Behavioral Health</h3><p>Developed XGBoost-based predictive models with an ROC-AUC of 0.923 analyzing 225,000+ healthcare records.</p></div></div><div class="card new-project-card modal-trigger" style="cursor: pointer;" data-category="ML" data-title="Predicting Psychological Risk Factors of Longevity" data-tech="Python, Statistical Modeling" data-overview="<strong>About the Project:</strong> An ecosystem modeling assignment map parsing survey factors linked to demographic longevity results.<br><br><strong>Implementation:</strong> Modeled stress, social behavior, and mood-related survey data to identify psychological factors linked to longevity outcomes. Worked with a 4-person team to turn model output into early-intervention recommendations for a healthcare decision-making audience." data-github="https://github.com/yourusername" data-website=""><div class="card-top-bar"><div class="icon-box"><i class="fa-solid fa-robot"></i></div><div class="link-icons"><a href="https://github.com/yourusername" target="_blank" onclick="event.stopPropagation();" title="View Source"><i class="fa-brands fa-github"></i></a></div></div><div class="card-content"><span class="category-badge-text">ML</span><h3>Predicting Psychological Risk Factors of Longevity</h3><p>Modeled stress, social behavior, and mood-related survey data to track longevity outcomes.</p></div></div><div class="card new-project-card modal-trigger" style="cursor: pointer;" data-category="Data Engineering" data-title="Health Monitoring System for Mountain Climbers" data-tech="IoT Sensors, Predictive Logic, Python" data-overview="<strong>About the Project:</strong> An integrated safety prototype reading critical tracking logs.<br><br><strong>Implementation:</strong> Designed an IoT-based health monitoring system that analyzed real-time sensor data to detect emergencies. Built predictive alert logic to notify rescue teams during critical events. Improved reliability by accounting for sensor noise and missing data during data processing." data-github="https://github.com/yourusername" data-website=""><div class="card-top-bar"><div class="icon-box"><i class="fa-solid fa-server"></i></div><div class="link-icons"><a href="https://github.com/yourusername" target="_blank" onclick="event.stopPropagation();" title="View Source"><i class="fa-brands fa-github"></i></a></div></div><div class="card-content"><span class="category-badge-text">Data Engineering</span><h3>Health Monitoring System for Mountain Climbers</h3><p>Designed an IoT-based system analyzing sensor feeds to build predictive alert notifications for rescue teams.</p></div></div></div>
+    </section>
+
+    <section id="game" class="container book-page">
+        <span class="section-title">Beat the AI 🤖</span>
+        <div class="title-underline"></div>
+        <div class="game-container">
+            <h3 style="margin-top: 0;">Predictive Rock-Paper-Scissors</h3>
+            <p style="color: var(--text-muted); margin-bottom: 20px;">This bot uses a simple <b>Markov Chain</b> algorithm to learn your patterns and predict your next move.</p>
+            <div class="score-board">
+                <div>You: <span id="userScore" class="user-score">0</span></div>
+                <div>AI: <span id="aiScore" class="ai-score">0</span></div>
+            </div>
+            <div id="gameLog" class="game-log"><div style="color: var(--text-muted); font-size: 1.1rem;">Make your move below to start the algorithm.</div></div>
+            <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+                <button class="rps-btn" onclick="playRPS('rock')">✊ Rock</button>
+                <button class="rps-btn" onclick="playRPS('paper')">✋ Paper</button>
+                <button class="rps-btn" onclick="playRPS('scissors')">✌️ Scissors</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container book-page">
+        <span class="section-title">Contact Me</span>
+        <div class="title-underline"></div>
+        <div class="contact-wrapper">
+            <div class="interactive-terminal">
+                <div class="term-header"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span><span class="term-title">contact_likhith.py</span></div>
+                <div class="term-body">
+                    <p><span class="prompt">>>></span> import developer</p>
+                    <p><span class="prompt">>>></span> likhith = developer.get("Likhith M")</p>
+                    <p><span class="prompt">>>></span> likhith.contact()</p>
+                    <div class="term-output">
+                        {<br>&nbsp;&nbsp;"email": "<a href='mailto:likhithmanam@gmail.com'>likhithmanam@gmail.com</a>",<br>&nbsp;&nbsp;"phone": "940-268-4542",<br>&nbsp;&nbsp;"github": "<a href='https://github.com/yourusername' target='_blank'>/yourusername</a>",<br>&nbsp;&nbsp;"status": "Available for Opportunities"<br>}
+                    </div>
+                    <p><span class="prompt">>>></span> <span class="cursor" style="background-color: white;">&nbsp;</span></p>
+                </div>
+            </div>
+            <div class="form-container">
+                <form action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                    <input type="hidden" name="subject" value="New Portfolio Submission from Likhith M">
+                    <input type="hidden" name="redirect" value="https://web3forms.com/success">
+
+                    <div class="form-group"><label>Name *</label><input type="text" name="name" required placeholder="John Doe"></div>
+                    <div class="form-group"><label>Email *</label><input type="email" name="email" required placeholder="john@example.com"></div>
+                    <div class="form-group" style="margin-bottom: 25px;"><label>Message *</label><textarea name="message" rows="4" required placeholder="Hello Likhith, I am reaching out regarding..."></textarea></div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-left">
+            <a href="#" class="footer-logo logo">LM</a>
+            <p class="footer-copy">© 2026 LIKHITH M. All rights reserved.</p>
+        </div>
+        <div class="footer-icons">
+            <a href="https://linkedin.com/in/yourusername" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/yourusername" target="_blank"><i class="fa-brands fa-github"></i></a>
+            <a href="mailto:likhithmanam@gmail.com"><i class="fa-regular fa-envelope"></i></a>
+        </div>
+    </footer>
+
+    <div id="project-modal" class="modal">
+        <div class="project-modal-content">
+            <button class="project-close-btn">&times;</button>
+            <h2 id="modal-title"></h2>
+            <p><strong>Tech:</strong> <span id="modal-tech"></span></p>
+            <div id="modal-overview" style="margin: 15px 0; line-height: 1.6;"></div>
+            <div class="modal-links">
+                <a href="#" id="modal-github" target="_blank" class="btn">View on GitHub</a>
+                <a href="#" id="modal-website" target="_blank" class="btn">Live Website</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
