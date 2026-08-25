@@ -1,364 +1,476 @@
-// ==========================================
-// 1. GLOBAL INITIALIZATION & LOGGING
-// ==========================================
-console.log("%c LIKHITH M - PORTFOLIO ENGINE ACTIVE ", "background: #111; color: #00b4d8; font-size: 14px; font-weight: bold; padding: 4px; border-radius: 4px;");
+/* ==========================================================================
+   1. Lag-Free GPU-Accelerated Scroll Manager & Photographic Background Transitions
+   ========================================================================== */
+const initAtmosphericCanvas = () => {
+    const lightingLayer = document.getElementById('scenery-lighting-layer');
+    if (!lightingLayer) return;
 
-window.addEventListener('scroll', () => {
-    const body = document.body;
-    if (window.scrollY > 20) {
-        body.classList.remove('at-top');
-    } else {
-        body.classList.add('at-top');
-    }
+    let scrollProgress = 0;
+    let ticking = false;
 
-    const heroSection = document.querySelector('.hero-section');
-    if (heroSection) {
-        const heroHeight = heroSection.offsetHeight;
-        if (window.scrollY < heroHeight * 0.7) {
-            body.classList.add('in-hero');
-        } else {
-            body.classList.remove('in-hero');
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            window.requestAnimationFrame(() => {
+                const total = document.documentElement.scrollHeight - window.innerHeight;
+                if (total > 0) {
+                    scrollProgress = Math.min(Math.max(window.scrollY / total, 0), 1);
+                }
+
+                if (scrollProgress > 0.75) {
+                    const nightOpacity = Math.min(0.85, (scrollProgress - 0.75) / 0.25);
+                    lightingLayer.style.opacity = nightOpacity;
+                } else {
+                    lightingLayer.style.opacity = 0;
+                }
+
+                ticking = false;
+            });
+            ticking = true;
         }
-    }
-});
+    }, { passive: true });
+};
 
-let idleTimer;
-function resetIdleTimer() {
-    document.body.classList.remove('is-idle');
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => {
-        document.body.classList.add('is-idle');
-    }, 5000);
-}
-['mousemove', 'mousedown', 'scroll', 'keypress', 'touchstart'].forEach(evt => {
-    window.addEventListener(evt, resetIdleTimer, { passive: true });
-});
-resetIdleTimer();
+/* ==========================================================================
+   2. Continuous 3D Metallic Name Highlights & Particle Stream (No Box)
+   ========================================================================== */
+const initCelebrationEntrance = () => {
+    const container = document.getElementById('identity-container');
+    const tiltWrapper = document.getElementById('name-tilt-wrapper');
+    const target = document.getElementById('particle-target');
+    if (!container || !target || !tiltWrapper) return;
 
-// ==========================================
-// 2. HERO SECTION TYPEWRITER ENGINE
-// ==========================================
-const words = ["Business Analyst", "Applied ML Engineer", "Data Analytics Professional", "Predictive Modeling Expert"];
-let wordIdx = 0;
-let charIdx = 0;
-let isDeleting = false;
-const typewriterSpan = document.getElementById("typewriter");
-
-function type() {
-    const currentWord = words[wordIdx];
-    if (isDeleting) {
-        typewriterSpan.textContent = currentWord.substring(0, charIdx - 1);
-        charIdx--;
-    } else {
-        typewriterSpan.textContent = currentWord.substring(0, charIdx + 1);
-        charIdx++;
-    }
-
-    let typeSpeed = isDeleting ? 40 : 100;
-
-    if (!isDeleting && charIdx === currentWord.length) {
-        typeSpeed = 2000;
-        isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-        isDeleting = false;
-        wordIdx = (wordIdx + 1) % words.length;
-        typeSpeed = 500;
-    }
-
-    setTimeout(type, typeSpeed);
-}
-if (typewriterSpan) {
-    document.addEventListener("DOMContentLoaded", type);
-}
-
-// ==========================================
-// 3. INTERACTIVE CUSTOM CURSOR & TOASTS
-// ==========================================
-const customCursor = document.getElementById('customCursor');
-if (customCursor) {
-    document.addEventListener('mousemove', (e) => {
-        customCursor.style.left = e.clientX + 'px';
-        customCursor.style.top = e.clientY + 'px';
+    // Continuous floating animation
+    gsap.to(tiltWrapper, {
+        y: -6,
+        rotationZ: 0.8,
+        duration: 2.4,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
     });
 
-    document.querySelectorAll('a, button, .card, .tag, .rps-btn').forEach(elem => {
-        elem.addEventListener('mouseenter', () => customCursor.classList.add('hovered'));
-        elem.addEventListener('mouseleave', () => customCursor.classList.remove('hovered'));
+    // 3D Parallax Tilt Response
+    container.addEventListener('mousemove', (e) => {
+        const rect = container.getBoundingClientRect();
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+        gsap.to(tiltWrapper, {
+            rotationY: (x / rect.width) * 24,
+            rotationX: -(y / rect.height) * 24,
+            transformPerspective: 900,
+            ease: 'power2.out',
+            duration: 0.25
+        });
     });
-}
 
-window.addEventListener('load', () => {
-    const toast = document.getElementById('darkModeToast');
-    if (toast && !localStorage.getItem('themePreference')) {
-        setTimeout(() => {
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 8000);
-        }, 1500);
+    container.addEventListener('mouseleave', () => {
+        gsap.to(tiltWrapper, {
+            rotationY: 0,
+            rotationX: 0,
+            duration: 0.6,
+            ease: 'elastic.out(1, 0.5)'
+        });
+    });
+
+    const colors = ['#D4AF37', '#FFFFFF', '#FFD700', '#0284c7', '#38BDF8'];
+
+    // Continuous Subtle Particle Generator
+    const spawnParticle = () => {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        
+        const size = Math.random() * 5 + 3;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        const rect = target.getBoundingClientRect();
+        p.style.left = `${Math.random() * rect.width}px`;
+        p.style.top = `${Math.random() * rect.height}px`;
+        
+        target.appendChild(p);
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = Math.random() * 60 + 20;
+        const destinationX = Math.cos(angle) * velocity;
+        const destinationY = Math.sin(angle) * velocity;
+
+        gsap.to(p, {
+            x: destinationX,
+            y: destinationY,
+            opacity: 0,
+            duration: Math.random() * 1.8 + 0.8,
+            ease: "power2.out",
+            onComplete: () => p.remove()
+        });
+    };
+
+    // Initial burst
+    for (let i = 0; i < 20; i++) {
+        setTimeout(spawnParticle, i * 40);
     }
-});
 
-// ==========================================
-// 4. THEME SWITCH CONFIGURATION (DARK / LIGHT)
-// ==========================================
-const themeToggle = document.getElementById('themeToggle');
-if (themeToggle) {
-    const currentTheme = localStorage.getItem('themePreference') || 'light';
-    if (currentTheme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
-    }
+    // Keep continuously active
+    setInterval(spawnParticle, 350);
+};
 
-    themeToggle.addEventListener('click', () => {
-        let theme = document.documentElement.getAttribute('data-theme');
-        if (theme === 'dark') {
-            document.documentElement.setAttribute('data-theme', 'light');
-            localStorage.setItem('themePreference', 'light');
-            themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
-        } else {
-            document.documentElement.setAttribute('data-theme', 'dark');
-            localStorage.setItem('themePreference', 'dark');
-            themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+/* ==========================================================================
+   Clean, Symmetrical Apple Liquid Glass Heading Membrane
+   ========================================================================== */
+const initLiquidHeadings = () => {
+    const headings = document.querySelectorAll('.liquid-heading');
+
+    headings.forEach(heading => {
+        const words = heading.textContent.trim().split(/\s+/);
+        heading.innerHTML = words.map(w => `<span class="word-wrap">${w}</span>`).join('&nbsp;');
+
+        const membrane = document.createElement('div');
+        membrane.className = 'liquid-heading-membrane';
+        heading.prepend(membrane);
+
+        heading.addEventListener('mouseenter', () => {
+            membrane.style.opacity = '1';
+        });
+
+        heading.addEventListener('mousemove', (e) => {
+            const rect = heading.getBoundingClientRect();
+            const relX = ((e.clientX - rect.left) / rect.width) * 100;
+            const relY = ((e.clientY - rect.top) / rect.height) * 100;
+
+            membrane.style.setProperty('--mouse-x', `${relX}%`);
+            membrane.style.setProperty('--mouse-y', `${relY}%`);
+
+            const wordsEl = heading.querySelectorAll('.word-wrap');
+            wordsEl.forEach(w => {
+                const wRect = w.getBoundingClientRect();
+                const dist = Math.abs(e.clientX - (wRect.left + wRect.width / 2));
+                if (dist < 80) {
+                    w.style.transform = `translateY(-1.5px) scale(1.015)`;
+                    w.style.textShadow = `0 2px 14px rgba(2, 132, 199, 0.35)`;
+                } else {
+                    w.style.transform = `translateY(0) scale(1)`;
+                    w.style.textShadow = `none`;
+                }
+            });
+        });
+
+        heading.addEventListener('mouseleave', () => {
+            membrane.style.opacity = '0';
+            const wordsEl = heading.querySelectorAll('.word-wrap');
+            wordsEl.forEach(w => {
+                w.style.transform = `translateY(0) scale(1)`;
+                w.style.textShadow = `none`;
+            });
+        });
+    });
+};
+
+/* ==========================================================================
+   Top Navigation Matched Geometry Liquid Glass Slider with Hover-to-Jump
+   ========================================================================== */
+const initLiquidNav = () => {
+    const navBar = document.getElementById('liquid-nav');
+    const navItems = document.querySelectorAll('.liquid-nav-item');
+    const lens = document.getElementById('nav-active-lens');
+    if (!navBar || !lens || !navItems.length) return;
+
+    let activeItem = navItems[0];
+
+    const moveLensTo = (target) => {
+        if (!target) return;
+        const navRect = navBar.getBoundingClientRect();
+        const targetRect = target.getBoundingClientRect();
+
+        const offsetLeft = targetRect.left - navRect.left;
+        lens.style.opacity = '1';
+        lens.style.width = `${targetRect.width}px`;
+        lens.style.transform = `translate(${offsetLeft}px, -50%)`;
+    };
+
+    moveLensTo(activeItem);
+
+    navItems.forEach(item => {
+        // Cursor hit jumps directly without requiring click
+        item.addEventListener('mouseenter', () => {
+            moveLensTo(item);
+            const targetId = item.getAttribute('data-target');
+            if (targetId) {
+                const section = document.getElementById(targetId);
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+
+    navBar.addEventListener('mouseleave', () => moveLensTo(activeItem));
+};
+
+/* ==========================================================================
+   Universal Reusable Magnetic Badge Physics & Micro-Interactions
+   ========================================================================== */
+const initMagneticGlassBadges = () => {
+    const stage = document.getElementById('liquid-glass-stage');
+    const badges = document.querySelectorAll('.liquid-badge');
+    if (!stage || !badges.length) return;
+
+    stage.addEventListener('mousemove', (e) => {
+        const mouseX = e.clientX;
+        const mouseY = e.clientY;
+
+        badges.forEach((badge) => {
+            const rect = badge.getBoundingClientRect();
+            const badgeCenterX = rect.left + rect.width / 2;
+            const badgeCenterY = rect.top + rect.height / 2;
+
+            const distX = mouseX - badgeCenterX;
+            const distY = mouseY - badgeCenterY;
+            const distance = Math.sqrt(distX * distX + distY * distY);
+
+            if (distance < 130) {
+                const power = (1 - distance / 130);
+                const pullX = (distX / distance) * power * 8;
+                const pullY = (distY / distance) * power * 8;
+                badge.style.transform = `translate(${pullX}px, ${pullY}px) scale(${1 + power * 0.05})`;
+            } else {
+                badge.style.transform = 'translate(0px, 0px) scale(1)';
+            }
+        });
+    });
+
+    stage.addEventListener('mouseleave', () => {
+        badges.forEach(b => {
+            b.style.transform = 'translate(0px, 0px) scale(1)';
+        });
+    });
+
+    badges.forEach((badge) => {
+        badge.addEventListener('click', () => {
+            badge.classList.add('popped');
+            setTimeout(() => badge.classList.remove('popped'), 600);
+        });
+    });
+};
+
+/* ==========================================================================
+   Cursor-Aware Section Activation & HUD Controller
+   ========================================================================== */
+const initLivingWorldHUD = () => {
+    const sections = document.querySelectorAll('.world-zone');
+    const realmDot = document.getElementById('realm-dot');
+    const realmName = document.getElementById('realm-name');
+    let activeSectionId = '';
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const targetSection = entry.target;
+                const id = targetSection.getAttribute('id');
+                if (activeSectionId === id) return;
+                activeSectionId = id;
+
+                sections.forEach(s => s.classList.remove('is-active'));
+                targetSection.classList.add('is-active');
+
+                const name = targetSection.getAttribute('data-name') || 'ORIGIN';
+                if (realmName) realmName.textContent = `Realm: ${name}`;
+            }
+        });
+    }, { threshold: 0.35 });
+
+    sections.forEach(sec => observer.observe(sec));
+};
+
+/* ==========================================================================
+   3D Spatial Tilt & Spotlight Tracking on Cards (GPU optimized via transform)
+   ========================================================================== */
+const initCardTiltAndSpotlights = () => {
+    const cards = document.querySelectorAll('.glass-card');
+    const progressBar = document.getElementById('scroll-progress');
+
+    window.addEventListener('mousemove', (e) => {
+        cards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        });
+    });
+
+    cards.forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            const rotX = -(y / rect.height) * 3.5;
+            const rotY = (x / rect.width) * 3.5;
+            card.style.transform = `perspective(1000px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-3px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)`;
+        });
+    });
+
+    window.addEventListener('scroll', () => {
+        if (!progressBar) return;
+        const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (window.scrollY / totalHeight) * 100;
+        progressBar.style.width = `${progress}%`;
+    }, { passive: true });
+};
+
+/* ==========================================================================
+   Draggable Sun & Moon Celestial Scroller Indicator (GPU Optimized)
+   ========================================================================== */
+const initJourneyScroller = () => {
+    const celestialMarker = document.getElementById('scroller-celestial');
+    const celestialIcon = document.getElementById('celestial-icon');
+    if (!celestialMarker) return;
+
+    let isDragging = false;
+
+    celestialMarker.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        e.preventDefault();
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        let percentage = Math.max(0, Math.min(1, e.clientY / window.innerHeight));
+        const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+        window.scrollTo({
+            top: percentage * totalScroll,
+            behavior: 'auto'
+        });
+    });
+
+    window.addEventListener('mouseup', () => {
+        isDragging = false;
+    });
+
+    window.addEventListener('scroll', () => {
+        const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (totalScroll <= 0) return;
+
+        const progress = Math.min(Math.max((window.scrollY / totalScroll) * 100, 0), 100);
+        celestialMarker.style.transform = `translate(-50%, ${progress * 5}px)`;
+
+        if (celestialIcon) {
+            if (progress < 20) celestialIcon.textContent = '🌅';
+            else if (progress < 75) celestialIcon.textContent = '☀️';
+            else if (progress < 90) celestialIcon.textContent = '🌇';
+            else celestialIcon.textContent = '🌙';
         }
+    }, { passive: true });
+};
+
+/* ==========================================================================
+   Statistics Number Counters
+   ========================================================================== */
+const initNumberCounters = () => {
+    const counters = document.querySelectorAll('.stat-counter');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                const target = parseFloat(el.getAttribute('data-target'));
+                const suffix = el.getAttribute('data-suffix') || '';
+                const isDecimal = target % 1 !== 0;
+
+                gsap.to({ val: 0 }, {
+                    val: target,
+                    duration: 1.6,
+                    ease: 'power2.out',
+                    onUpdate: function () {
+                        el.textContent = (isDecimal ? this.targets()[0].val.toFixed(1) : Math.round(this.targets()[0].val)) + suffix;
+                    }
+                });
+                observer.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(c => observer.observe(c));
+};
+
+/* ==========================================================================
+   Minigames: Easy Node Catcher & Telemetry Ping
+   ========================================================================== */
+let matrixScore = 0;
+let matrixStreak = 0;
+let activeNode = -1;
+
+window.startMatrixGame = () => {
+    matrixScore = 0;
+    matrixStreak = 0;
+    document.getElementById('matrix-score').textContent = matrixScore;
+    document.getElementById('matrix-status').textContent = matrixStreak;
+    nextMatrixRound();
+};
+
+const nextMatrixRound = () => {
+    const nodes = document.querySelectorAll('.matrix-node');
+    nodes.forEach(n => {
+        n.classList.remove('bg-[#0284c7]', 'text-white', 'scale-105', 'shadow-md');
+        n.classList.add('bg-white/60', 'text-stone-800');
     });
-}
+    activeNode = Math.floor(Math.random() * nodes.length);
+    const target = document.querySelector(`.matrix-node[data-id="${activeNode}"]`);
+    if (target) {
+        target.classList.remove('bg-white/60', 'text-stone-800');
+        target.classList.add('bg-[#0284c7]', 'text-white', 'scale-105', 'shadow-md');
+    }
+};
 
-// ==========================================
-// 5. PROJECT CARDS SYSTEM & PORTFOLIO MODALS
-// ==========================================
-function filterProjects(category) {
-    const cards = document.querySelectorAll('#project-grid .new-project-card');
-    const buttons = document.querySelectorAll('.filter-btn');
-    
-    buttons.forEach(btn => btn.classList.remove('active'));
-    event.target.classList.add('active');
+window.clickMatrixNode = (id) => {
+    if (id === activeNode) {
+        matrixScore += 10;
+        matrixStreak += 1;
+        document.getElementById('matrix-score').textContent = matrixScore;
+        document.getElementById('matrix-status').textContent = matrixStreak;
+        nextMatrixRound();
+    }
+};
 
-    cards.forEach(card => {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-            card.style.display = 'flex';
-        } else {
-            card.style.display = 'none';
-        }
-    });
-}
+let pingCount = 0;
+window.sendNetworkPing = () => {
+    pingCount++;
+    const scoreEl = document.getElementById('ping-score');
+    const latencyEl = document.getElementById('ping-latency');
+    const meterEl = document.getElementById('ping-meter');
+    const statusEl = document.getElementById('ping-status');
 
-const modal = document.getElementById('project-modal');
-const closeBtn = document.querySelector('.project-close-btn');
+    scoreEl.textContent = pingCount;
+    const randomLatency = Math.floor(Math.random() * 14) + 8;
+    latencyEl.textContent = `${randomLatency}ms`;
+    meterEl.style.width = `${Math.min(100, 15 + pingCount * 12)}%`;
+    statusEl.innerHTML = `<span class="text-[#0284c7] font-bold">Packet delivered!</span> (RTT Latency: ${randomLatency}ms)`;
+};
 
-document.querySelectorAll('.modal-trigger').forEach(card => {
-    card.addEventListener('click', function() {
-        if (!modal) return;
-        
-        document.getElementById('modal-title').innerText = this.getAttribute('data-title');
-        document.getElementById('modal-tech').innerText = this.getAttribute('data-tech');
-        document.getElementById('modal-overview').innerHTML = this.getAttribute('data-overview');
-        
-        const ghLink = this.getAttribute('data-github');
-        const webLink = this.getAttribute('data-website');
-        
-        const ghBtn = document.getElementById('modal-github');
-        const webBtn = document.getElementById('modal-website');
+window.handleForm = (e) => {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const original = btn.textContent;
+    btn.textContent = 'Transmission Sent ✓';
+    btn.classList.add('bg-[#0284c7]', 'text-white');
+    setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('bg-[#0284c7]', 'text-white');
+        e.target.reset();
+    }, 3000);
+};
 
-        if (ghLink) { ghBtn.href = ghLink; ghBtn.style.display = 'inline-block'; } 
-        else { ghBtn.style.display = 'none'; }
-        
-        if (webLink) { webBtn.href = webLink; webBtn.style.display = 'inline-block'; } 
-        else { webBtn.style.display = 'none'; }
-
-        modal.classList.add('open');
-    });
+document.addEventListener('DOMContentLoaded', () => {
+    initAtmosphericCanvas();
+    initCelebrationEntrance();
+    initLiquidHeadings();
+    initLiquidNav();
+    initMagneticGlassBadges();
+    initLivingWorldHUD();
+    initCardTiltAndSpotlights();
+    initNumberCounters();
+    initJourneyScroller();
 });
-
-if (closeBtn) {
-    closeBtn.addEventListener('click', () => modal.classList.remove('open'));
-}
-window.addEventListener('click', (e) => {
-    if (modal && e.target === modal) modal.classList.remove('open');
-});
-
-// ==========================================
-// 6. SCROLL RACE TRACK CAR ANIMATION & CELEBRATION
-// ==========================================
-const raceCar = document.getElementById('raceCar');
-const raceTrack = document.getElementById('raceTrack');
-let triggeredCelebration = false;
-
-window.addEventListener('scroll', () => {
-    if (!raceCar || !raceTrack) return;
-
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-
-    raceCar.style.left = `calc(${scrollPercent}% - 30px)`;
-
-    if (scrollPercent >= 99 && !triggeredCelebration) {
-        triggeredCelebration = true;
-        triggerConfettiCascade();
-    }
-});
-
-function triggerConfettiCascade() {
-    confetti({ particleCount: 150, spread: 80, origin: { y: 0.8 } });
-    const celebModal = document.getElementById('celebrationModal');
-    const progressBar = document.getElementById('modalProgressBar');
-    
-    if (celebModal && progressBar) {
-        celebModal.classList.add('open');
-        progressBar.style.width = '100%';
-        setTimeout(() => {
-            closeModal();
-        }, 6000);
-    }
-}
-
-function closeModal() {
-    const celebModal = document.getElementById('celebrationModal');
-    if (celebModal) celebModal.classList.remove('open');
-}
-
-// ==========================================
-// 7. INTERACTIVE MARKOV CHAIN PREDICTIVE AI BOT (RPS)
-// ==========================================
-let scores = { user: 0, ai: 0 };
-let history = "";
-
-function playRPS(userMove) {
-    let aiPrediction = predictMove();
-    let aiMove = "rock";
-
-    if (aiPrediction === "rock") aiMove = "paper";
-    else if (aiPrediction === "paper") aiMove = "scissors";
-    else if (aiPrediction === "scissors") aiMove = "rock";
-
-    let result = "";
-    if (userMove === aiMove) {
-        result = "It's a tie! 🤝";
-    } else if (
-        (userMove === "rock" && aiMove === "scissors") ||
-        (userMove === "paper" && aiMove === "rock") ||
-        (userMove === "scissors" && aiMove === "paper")
-    ) {
-        result = "You win! 🎉";
-        scores.user++;
-    } else {
-        result = "AI wins! 🤖";
-        scores.ai++;
-    }
-
-    document.getElementById('userScore').innerText = scores.user;
-    document.getElementById('aiScore').innerText = scores.ai;
-
-    const emojiMap = { rock: "✊", paper: "✋", scissors: "✌️" };
-    const logBox = document.getElementById('gameLog');
-    
-    if (logBox) {
-        logBox.innerHTML = `
-            <div style="font-size:1.15rem; margin-bottom:5px;">You played <b>${emojiMap[userMove]}</b> vs AI's <b>${emojiMap[aiMove]}</b></div>
-            <div style="font-weight:bold; color: var(--accent);">${result}</div>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin:5px 0 0 0;">
-                AI Analytics: Predicted you'd play <i>${aiPrediction || 'randomly'}</i> based on prior metrics.
-            </p>
-        `;
-    }
-
-    history += userMove[0];
-    if (history.length > 50) history = history.substring(1);
-}
-
-function predictMove() {
-    if (history.length < 3) {
-        const structuralOptions = ["rock", "paper", "scissors"];
-        return structuralOptions[Math.floor(Math.random() * 3)];
-    }
-
-    let lastTwo = history.slice(-2);
-    let counts = { r: 0, p: 0, s: 0 };
-
-    for (let i = 0; i < history.length - 2; i++) {
-        if (history.substring(i, i + 2) === lastTwo) {
-            let nextChar = history[i + 2];
-            if (counts[nextChar] !== undefined) counts[nextChar]++;
-        }
-    }
-
-    if (counts.r > counts.p && counts.r > counts.s) return "rock";
-    if (counts.p > counts.r && counts.p > counts.s) return "paper";
-    if (counts.s > counts.r && counts.s > counts.p) return "scissors";
-
-    const choiceMatrix = ["rock", "paper", "scissors"];
-    return choiceMatrix[Math.floor(Math.random() * 3)];
-}
-
-// ==========================================
-// 8. CUSTOM 3D BACKGROUND ENGINE (THREE.JS)
-// ==========================================
-const bgContainer = document.getElementById('llm-3d-bg');
-if (bgContainer) {
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    bgContainer.appendChild(renderer.domElement);
-
-    const particleCount = 240;
-    const geometry = new THREE.BufferGeometry();
-    const positions = new Float32Array(particleCount * 3);
-    const sizes = new Float32Array(particleCount);
-
-    for (let i = 0; i < particleCount * 3; i += 3) {
-        const k = Math.floor(i / 3);
-        const clusterBias = k % 3;
-        
-        let offsetX = (clusterBias === 0) ? -15 : (clusterBias === 1 ? 15 : 0);
-        let offsetY = (clusterBias === 0) ? 10 : (clusterBias === 1 ? -10 : 2);
-        
-        positions[i] = (Math.random() - 0.5) * 35 + offsetX;
-        positions[i+1] = (Math.random() - 0.5) * 25 + offsetY;
-        positions[i+2] = (Math.random() - 0.5) * 20 - 10;
-        sizes[k] = Math.random() * 2 + 1;
-    }
-
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-
-    const pMaterial = new THREE.PointsMaterial({
-        color: 0x0056b3,
-        size: 0.6,
-        transparent: true,
-        opacity: 0.45,
-        blending: THREE.AdditiveBlending
-    });
-
-    const pointCloud = new THREE.Points(geometry, pMaterial);
-    scene.add(pointCloud);
-
-    camera.position.z = 25;
-
-    window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
-
-    let mouseX = 0, mouseY = 0;
-    document.addEventListener('mousemove', (e) => {
-        mouseX = (e.clientX - window.innerWidth / 2) * 0.0015;
-        mouseY = (e.clientY - window.innerHeight / 2) * 0.0015;
-    });
-
-    function animateBackground() {
-        requestAnimationFrame(animateBackground);
-        const speedMultiplier = document.body.classList.contains('is-idle') ? 0.2 : 1.0;
-        
-        pointCloud.rotation.y += 0.0012 * speedMultiplier;
-        pointCloud.rotation.x += 0.0006 * speedMultiplier;
-
-        camera.position.x += (mouseX * 4 - camera.position.x) * 0.05;
-        camera.position.y += (-mouseY * 4 - camera.position.y) * 0.05;
-        camera.lookAt(scene.position);
-
-        renderer.render(scene, camera);
-    }
-    animateBackground();
-}
