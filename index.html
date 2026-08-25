@@ -45,9 +45,11 @@
 </head>
 <body class="bg-transparent text-stone-900 selection:bg-[#0284c7]/20 selection:text-stone-900 relative overflow-x-hidden min-h-screen">
 
-    <!-- Photographic Mountain Background Wrapper -->
+    <!-- Unreal Engine 3-Phase Stacked Background Layers -->
     <div id="scenery-bg-container">
-        <div id="scenery-photo-layer"></div>
+        <div id="bg-sunrise" class="scenery-layer"></div>
+        <div id="bg-sunset" class="scenery-layer"></div>
+        <div id="bg-night" class="scenery-layer"></div>
         <div id="scenery-lighting-layer"></div>
     </div>
 
@@ -79,7 +81,7 @@
                 <a href="#skills" class="liquid-nav-item px-3.5 py-1.5 rounded-full transition-colors" data-target="skills">DATA</a>
                 <a href="#experience" class="liquid-nav-item px-3.5 py-1.5 rounded-full transition-colors" data-target="experience">PRACTICE</a>
                 <a href="#projects" class="liquid-nav-item px-3.5 py-1.5 rounded-full transition-colors" data-target="projects">FUTURE</a>
-                <a href="#contact" class="liquid-nav-item px-3.5 py-1.5 rounded-full transition-colors" data-target="contact">CONTACT</a>
+                <a href="#contact" class="liquid-nav-item px-3 py-1.5 rounded-full transition-colors" data-target="contact">CONTACT</a>
             </div>
 
             <a href="#contact" class="liquid-button text-[11px] font-mono tracking-widest uppercase px-4 py-1.5 rounded-full bg-white/70 border border-white/90 text-stone-900 font-bold hover:border-[#0284c7] hover:text-[#0284c7] transition-all duration-300 shadow-sm z-10 ml-1.5" data-target="contact">
@@ -88,7 +90,7 @@
         </nav>
     </header>
 
-    <!-- Always-Highlighted Continuous 3D Animated Identity in Top-Left Corner (Free Form, No Box) -->
+    <!-- Always-Highlighted Continuous 3D Animated Identity in Top-Left Corner -->
     <div id="identity-container" class="fixed top-20 left-8 z-40 cursor-pointer select-none hidden lg:block">
         <div class="relative py-1 px-1" id="name-tilt-wrapper">
             <h1 class="name-first font-serif italic text-5xl tracking-tight">Likhith</h1>
@@ -100,12 +102,16 @@
     <!-- Main Vertical Storytelling Flow Container -->
     <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-36 pb-24 space-y-16 relative z-10" id="content-container">
 
-        <!-- HERO SECTION (Polished 3D Heading & Tailored Bio) -->
+        <!-- HERO SECTION -->
         <section class="world-zone space-y-6" id="hero" data-realm="park" data-name="ORIGIN">
-            <div class="space-y-2">
-                <h1 class="hero-3d-name font-display font-black text-5xl sm:text-6xl md:text-7xl text-stone-900 tracking-tight leading-[0.98]">
-                    Likhith Manam
-                </h1>
+            <div class="space-y-2 pt-2">
+                <div class="hero-name-container relative inline-block cursor-pointer select-none">
+                    <h1 class="hero-3d-title font-display font-black text-5xl sm:text-6xl md:text-7xl tracking-tight leading-[0.98]">
+                        <span class="hero-word-1 inline-block">Likhith</span> 
+                        <span class="hero-word-2 inline-block text-[#B89058]">Manam</span>
+                    </h1>
+                    <div class="hero-name-glow"></div>
+                </div>
             </div>
 
             <div class="glass-card p-8 sm:p-12 rounded-[2.5rem] space-y-6">
@@ -185,7 +191,7 @@
             </div>
         </section>
 
-        <!-- ACADEMY (Coursework Context) -->
+        <!-- ACADEMY -->
         <section id="education" class="world-zone space-y-6" data-realm="library" data-name="ACADEMY">
             <div class="flex items-center gap-3 px-2">
                 <h2 class="liquid-heading font-display font-bold text-3xl sm:text-4xl text-stone-900">Academy</h2>
@@ -494,7 +500,7 @@
     </main>
 
     <!-- Minimalist Footer -->
-    <footer class="border-t border-white/20 py-8 text-center font-mono text-xs text-stone-700 bg-white/20 backdrop-blur-md relative z-10">
+    <footer class="border-t border-stone-200/80 py-8 text-center font-mono text-xs text-stone-500 bg-white/40 backdrop-blur-md relative z-10">
         <p>&copy; 2026 Likhith Reddy Manam. Transparent Spatial Glass Systems.</p>
     </footer>
 

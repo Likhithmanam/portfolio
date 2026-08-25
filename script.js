@@ -1,26 +1,29 @@
 /* ==========================================================================
-   1. Lag-Free GPU-Accelerated Scroll Manager & Photographic Background Transitions
+   Smooth 3-Phase Scroll Crossfade (Sunrise -> Sunset -> Night)
    ========================================================================== */
 const initAtmosphericCanvas = () => {
-    const lightingLayer = document.getElementById('scenery-lighting-layer');
-    if (!lightingLayer) return;
+    const bgSunset = document.getElementById('bg-sunset');
+    const bgNight = document.getElementById('bg-night');
+    if (!bgSunset || !bgNight) return;
 
-    let scrollProgress = 0;
     let ticking = false;
 
     window.addEventListener('scroll', () => {
         if (!ticking) {
             window.requestAnimationFrame(() => {
                 const total = document.documentElement.scrollHeight - window.innerHeight;
-                if (total > 0) {
-                    scrollProgress = Math.min(Math.max(window.scrollY / total, 0), 1);
-                }
+                const scrollProgress = total > 0 ? Math.min(Math.max(window.scrollY / total, 0), 1) : 0;
 
-                if (scrollProgress > 0.75) {
-                    const nightOpacity = Math.min(0.85, (scrollProgress - 0.75) / 0.25);
-                    lightingLayer.style.opacity = nightOpacity;
+                // Phase 1 (0% to 50% scroll): Sunrise melts smoothly into Sunset
+                // Phase 2 (50% to 100% scroll): Sunset melts smoothly into Night
+                if (scrollProgress <= 0.5) {
+                    const sunsetOpacity = scrollProgress / 0.5;
+                    bgSunset.style.opacity = sunsetOpacity;
+                    bgNight.style.opacity = 0;
                 } else {
-                    lightingLayer.style.opacity = 0;
+                    bgSunset.style.opacity = 1;
+                    const nightOpacity = (scrollProgress - 0.5) / 0.5;
+                    bgNight.style.opacity = nightOpacity;
                 }
 
                 ticking = false;
@@ -31,87 +34,116 @@ const initAtmosphericCanvas = () => {
 };
 
 /* ==========================================================================
-   2. Continuous 3D Metallic Name Highlights & Particle Stream (No Box)
+   Continuous Top-Left Name Animation & Hero 3D Kinetic Name Animations
    ========================================================================== */
 const initCelebrationEntrance = () => {
     const container = document.getElementById('identity-container');
     const tiltWrapper = document.getElementById('name-tilt-wrapper');
     const target = document.getElementById('particle-target');
-    if (!container || !target || !tiltWrapper) return;
-
-    // Continuous floating animation
-    gsap.to(tiltWrapper, {
-        y: -6,
-        rotationZ: 0.8,
-        duration: 2.4,
-        repeat: -1,
-        yoyo: true,
-        ease: "sine.inOut"
-    });
-
-    // 3D Parallax Tilt Response
-    container.addEventListener('mousemove', (e) => {
-        const rect = container.getBoundingClientRect();
-        const x = e.clientX - rect.left - rect.width / 2;
-        const y = e.clientY - rect.top - rect.height / 2;
+    
+    if (container && tiltWrapper && target) {
         gsap.to(tiltWrapper, {
-            rotationY: (x / rect.width) * 24,
-            rotationX: -(y / rect.height) * 24,
-            transformPerspective: 900,
-            ease: 'power2.out',
-            duration: 0.25
+            y: -6,
+            rotationZ: 0.8,
+            duration: 2.4,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
         });
-    });
 
-    container.addEventListener('mouseleave', () => {
-        gsap.to(tiltWrapper, {
-            rotationY: 0,
-            rotationX: 0,
-            duration: 0.6,
-            ease: 'elastic.out(1, 0.5)'
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            gsap.to(tiltWrapper, {
+                rotationY: (x / rect.width) * 24,
+                rotationX: -(y / rect.height) * 24,
+                transformPerspective: 900,
+                ease: 'power2.out',
+                duration: 0.25
+            });
         });
-    });
 
-    const colors = ['#D4AF37', '#FFFFFF', '#FFD700', '#0284c7', '#38BDF8'];
-
-    // Continuous Subtle Particle Generator
-    const spawnParticle = () => {
-        const p = document.createElement('div');
-        p.classList.add('particle');
-        
-        const size = Math.random() * 5 + 3;
-        p.style.width = `${size}px`;
-        p.style.height = `${size}px`;
-        p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-        
-        const rect = target.getBoundingClientRect();
-        p.style.left = `${Math.random() * rect.width}px`;
-        p.style.top = `${Math.random() * rect.height}px`;
-        
-        target.appendChild(p);
-
-        const angle = Math.random() * Math.PI * 2;
-        const velocity = Math.random() * 60 + 20;
-        const destinationX = Math.cos(angle) * velocity;
-        const destinationY = Math.sin(angle) * velocity;
-
-        gsap.to(p, {
-            x: destinationX,
-            y: destinationY,
-            opacity: 0,
-            duration: Math.random() * 1.8 + 0.8,
-            ease: "power2.out",
-            onComplete: () => p.remove()
+        container.addEventListener('mouseleave', () => {
+            gsap.to(tiltWrapper, {
+                rotationY: 0,
+                rotationX: 0,
+                duration: 0.6,
+                ease: 'elastic.out(1, 0.5)'
+            });
         });
-    };
 
-    // Initial burst
-    for (let i = 0; i < 20; i++) {
-        setTimeout(spawnParticle, i * 40);
+        const colors = ['#D4AF37', '#FFFFFF', '#FFD700', '#0284c7', '#38BDF8'];
+        const spawnParticle = () => {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const size = Math.random() * 5 + 3;
+            p.style.width = `${size}px`;
+            p.style.height = `${size}px`;
+            p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const rect = target.getBoundingClientRect();
+            p.style.left = `${Math.random() * rect.width}px`;
+            p.style.top = `${Math.random() * rect.height}px`;
+            target.appendChild(p);
+
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = Math.random() * 60 + 20;
+            gsap.to(p, {
+                x: Math.cos(angle) * velocity,
+                y: Math.sin(angle) * velocity,
+                opacity: 0,
+                duration: Math.random() * 1.4 + 0.5,
+                ease: "power2.out",
+                onComplete: () => p.remove()
+            });
+        };
+
+        for (let i = 0; i < 20; i++) {
+            setTimeout(spawnParticle, i * 40);
+        }
+        setInterval(spawnParticle, 350);
     }
 
-    // Keep continuously active
-    setInterval(spawnParticle, 350);
+    // Hero Main Name 3D Kinetic Animation & Mouse Parallax
+    const heroNameContainer = document.querySelector('.hero-name-container');
+    const heroTitle = document.querySelector('.hero-3d-title');
+    if (heroNameContainer && heroTitle) {
+        gsap.fromTo(heroTitle,
+            { opacity: 0, y: 30, rotationX: -30, scale: 0.95 },
+            { opacity: 1, y: 0, rotationX: 0, scale: 1, duration: 1.4, ease: "power3.out", delay: 0.3 }
+        );
+
+        gsap.to(heroTitle, {
+            y: -5,
+            duration: 3,
+            repeat: -1,
+            yoyo: true,
+            ease: "sine.inOut"
+        });
+
+        heroNameContainer.addEventListener('mousemove', (e) => {
+            const rect = heroNameContainer.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            gsap.to(heroTitle, {
+                rotationY: (x / rect.width) * 16,
+                rotationX: -(y / rect.height) * 16,
+                transformPerspective: 1000,
+                ease: 'power2.out',
+                duration: 0.2
+            });
+        });
+
+        heroNameContainer.addEventListener('mouseleave', () => {
+            gsap.to(heroTitle, {
+                rotationY: 0,
+                rotationX: 0,
+                duration: 0.6,
+                ease: 'elastic.out(1, 0.4)'
+            });
+        });
+    }
 };
 
 /* ==========================================================================
@@ -190,7 +222,6 @@ const initLiquidNav = () => {
     moveLensTo(activeItem);
 
     navItems.forEach(item => {
-        // Cursor hit jumps directly without requiring click
         item.addEventListener('mouseenter', () => {
             moveLensTo(item);
             const targetId = item.getAttribute('data-target');
@@ -359,9 +390,9 @@ const initJourneyScroller = () => {
         celestialMarker.style.transform = `translate(-50%, ${progress * 5}px)`;
 
         if (celestialIcon) {
-            if (progress < 20) celestialIcon.textContent = '🌅';
-            else if (progress < 75) celestialIcon.textContent = '☀️';
-            else if (progress < 90) celestialIcon.textContent = '🌇';
+            if (progress < 25) celestialIcon.textContent = '🌅';
+            else if (progress < 65) celestialIcon.textContent = '☀️';
+            else if (progress < 88) celestialIcon.textContent = '🌇';
             else celestialIcon.textContent = '🌙';
         }
     }, { passive: true });
